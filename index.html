@@ -292,6 +292,7 @@
      and the crossings between them are short. Peaks are slow and long; connections are quick. */
   .flight .step--ridge{--pin-len:90svh}
   .flight .step--valley{--pin-len:125svh}
+  .flight .step--pin .caption{background:rgba(8,14,11,.81);-webkit-backdrop-filter:none;backdrop-filter:none}
   .flight .sorter.scrub,.flight .sorter.scrub *{transition:none!important}
   .flight .sorter.scrub .slip,.flight .sorter.scrub .chip{will-change:transform}
   .flight .hero-copy{will-change:transform,opacity}
@@ -680,7 +681,7 @@
     const clipper = el => {
       let now = '';
       return (bottom, right = 0) => {
-        const b = Math.max(0, Math.round(bottom * 2) / 2), r = Math.max(0, Math.round(right * 2) / 2);
+        const b = Math.max(0, bottom), r = Math.max(0, right);
         const v = b || r ? 'inset(0 ' + r + 'px ' + b + 'px 0 round 10px)' : '';
         if (v !== now) el.style.clipPath = now = v;
       };
@@ -747,6 +748,7 @@
       glass.slot = pileSlots.map(li => li.offsetHeight);
       // Where the week goes keeps its frozen valley while any of its glass is on screen; the thaw starts behind the slips after that.
       thawFrom = clamp(pin.end + t + glass.head + 8, leave, land - 1);
+      sceneWidth = innerWidth;
       sceneH = scenes[V].offsetHeight;
       // The landscape holds the ridge through the pin and arrives in the valley as the slips land.
       const offer = top(services);
@@ -799,15 +801,16 @@
 
     /* Ridge: your scroll tosses the slips onto a crooked pile. Everything here follows the scroll; nothing plays on a
        clock, so nothing moves after the page has come to rest. */
+    let sceneWidth = innerWidth;
     const toss = (y, vh) => {
       const [a, b] = tossRange(vh);
       const p = clamp((y - a) / Math.max(1, b - a), 0, 1);
-      const throwX = Math.min(260, innerWidth * .55);
+      const throwX = Math.min(260, sceneWidth * .55);
       pileSlips.forEach((slip, i) => {
         // Each slip is thrown in from the side and drops onto the pile gathering speed, so it lands with a knock.
         const q = clamp((p - i / 6 * .86) / .24, 0, 1), l = smooth(q), k = 1 - l, side = i % 2 ? 1 : -1, { x, r } = tilt[i];
         slip.style.opacity = clamp(q * 5, 0, 1).toFixed(3);
-        slip.style.transform = 'translate3d(' + (x + k * side * throwX).toFixed(1) + 'px,' + (-150 * (1 - q * q)).toFixed(1) + 'px,0) rotate(' + (r + k * side * 14).toFixed(2) + 'deg)';
+        slip.style.transform = 'translate3d(' + (x + k * side * throwX).toFixed(1) + 'px,' + (-150 * (1 - q * q * (3 - 2 * q))).toFixed(1) + 'px,0) rotate(' + (r + k * side * 14).toFixed(2) + 'deg)';
       });
     };
 
@@ -860,7 +863,7 @@
     const PAPER = [190, 211, 226, 1], CREAM = [244, 243, 234, .97], INK = [20, 34, 42, 1], CARD_INK = [32, 51, 41, 1], TAG = [51, 80, 95, 1], CARD_TAG = [79, 102, 85, 1];
     let painted = -1;
     const paintSort = P => {
-      if (Math.abs(P - painted) < .0004) return;
+      if (P === painted || (P > 0 && P < 1 && Math.abs(P - painted) < .0004)) return;
       painted = P;
       sortSlips.forEach((slip, i) => {
         const s = smooth(clamp((P - i * .11) / .36, 0, 1)), lift = Math.sin(Math.PI * s), side = i % 2 ? 1 : -1, { x, r } = tilt[i];
@@ -918,7 +921,7 @@
       const idx = sceneAt(y);
       thaw = clamp((y - thawFrom) / Math.max(1, land - thawFrom), 0, 1);
       // The thaw line rises from below the screen to above it over the first 70% of the thaw.
-      const rise = smooth(clamp(thaw / .7, 0, 1)), low = ((1 - rise) * 1.6 * sceneH).toFixed(1);
+      const rise = smooth(clamp(thaw / .7, 0, 1)), low = ((1 - rise) * 1.6 * sceneH).toFixed(3);
       reveal.style.transform = 'translate3d(0,' + low + 'px,0)';
       // One plate from the hero to the ridge pin: the camera pushes in over the valley in winter, with no dissolve.
       const alpha = [1, thaw > 0 ? 1 : 0, smooth(clamp((idx - 2.2) / .6, 0, 1)), smooth(clamp((y - restFrom) / Math.max(1, restTo - restFrom), 0, 1))];
@@ -930,14 +933,14 @@
         scene.style.zIndex = String(i + 1);
         const local = clamp(idx - depth[i] + 1, 0, 2) / 2;
         const drift = (local - .5) * 1.6;
-        images[i].style.transform = (i === V ? 'translate3d(0,-' + low + 'px,0) ' : '') + 'translate3d(0,' + drift.toFixed(2) + '%,0) scale(' + (1 + .04 * local).toFixed(3) + ')';
+        images[i].style.transform = (i === V ? 'translate3d(0,-' + low + 'px,0) ' : '') + 'translate3d(0,' + drift.toFixed(5) + '%,0) scale(' + (1 + .04 * local).toFixed(7) + ')';
       });
       // The camera never stops: it drifts down and in over the whole story, so every scroll moves the world.
       const cam = clamp(y / Math.max(1, restTo), 0, 1);
-      track.style.transform = 'translate3d(' + (-.35 * idx - .8 * cam).toFixed(2) + '%,' + (-.45 * idx - 1.6 * cam).toFixed(2) + '%,0) scale(' + (1.02 + .055 * idx + .1 * cam).toFixed(3) + ')';
+      track.style.transform = 'translate3d(' + (-.35 * idx - .8 * cam).toFixed(5) + '%,' + (-.45 * idx - 1.6 * cam).toFixed(5) + '%,0) scale(' + (1.02 + .055 * idx + .1 * cam).toFixed(7) + ')';
       // The hero words lift away faster than the page and fade as the ridge comes up.
       const h = clamp(y / vh, 0, 1.2);
-      heroCopy.style.transform = 'translate3d(0,' + (-.3 * vh * h).toFixed(1) + 'px,0)';
+      heroCopy.style.transform = 'translate3d(0,' + (-.3 * vh * h).toFixed(3) + 'px,0)';
       heroCopy.style.opacity = (1 - smooth(clamp((h - .2) / .55, 0, 1))).toFixed(3);
       paintOffer(y, vh);
       toss(y, vh);
@@ -945,17 +948,21 @@
       paintFrost();
     };
     const W = 6.5;
-    let ys = scrollY, vs = 0, last = 0;
+    let ys = scrollY, vs = 0, last = 0, previousScroll = ys;
     const tick = now => {
       frame = 0;
       const y = scrollY, dt = clamp((now - last) / 1000 || 1 / 60, 1 / 240, 1 / 20);
       last = now;
       // A jump of more than two screens (a link, a reload part-way down) is taken at once, not animated through.
-      if (Math.abs(y - ys) > 2.5 * (VH || innerHeight)) { ys = y; vs = 0; }
-      for (let n = 0; n < 3; n++) { const h = dt / 3; vs += (W * W * (y - ys) - 2 * W * vs) * h; ys += vs * h; }
+      if (Math.abs(y - previousScroll) > 2.5 * (VH || innerHeight)) { ys = y; vs = 0; }
+      previousScroll = y;
+      // Exact critically damped step. Keep the same weight across variable frame intervals.
+      const offset = ys - y, slope = vs + W * offset, decay = Math.exp(-W * dt);
+      ys = y + (offset + slope * dt) * decay;
+      vs = (vs - W * slope * dt) * decay;
       if (Math.abs(y - ys) < .25 && Math.abs(vs) < 4) { ys = y; vs = 0; }
       render(ys, y);
-      if (ys !== y) frame = requestAnimationFrame(tick);
+      if (ys !== y || vs !== 0) frame = requestAnimationFrame(tick);
     };
     const schedule = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } };
     const remeasure = () => { measure(); schedule(); };
