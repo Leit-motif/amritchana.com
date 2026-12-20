@@ -785,7 +785,7 @@
 
     /* Offer: the panel rises in as the hero words lift away, its price rows arriving one after another under the scroll,
        holds while it is pinned, then lifts off as the pile comes up. Scrubbed, so it reverses on the way back. */
-    const paintOffer = (y, vh) => {
+    const paintOffer = (y, vh, real) => {
       const stop = oPin.start + (oPin.end - oPin.start) * .25;
       const p = clamp((y - (stop - vh * .85)) / Math.max(1, vh * .85), 0, 1);
       const n = offerBits.length;
@@ -794,7 +794,7 @@
         el.style.opacity = q.toFixed(3);
         el.style.transform = 'translate3d(0,' + (34 * (1 - q)).toFixed(1) + 'px,0)';
       });
-      const out = smooth(clamp((y - oPin.end + vh * .05) / Math.max(1, vh * .45), 0, 1));
+      const out = smooth(clamp((real - oPin.end + vh * .05) / Math.max(1, vh * .45), 0, 1));
       offerPanel.style.opacity = (1 - out).toFixed(3);
       offerPanel.style.transform = out > 0 ? 'translate3d(0,' + (-60 * out).toFixed(1) + 'px,0) scale(' + (1 - .04 * out).toFixed(3) + ')' : '';
     };
@@ -942,8 +942,12 @@
       const h = clamp(y / vh, 0, 1.2);
       heroCopy.style.transform = 'translate3d(0,' + (-.3 * vh * h).toFixed(3) + 'px,0)';
       heroCopy.style.opacity = (1 - smooth(clamp((h - .2) / .55, 0, 1))).toFixed(3);
-      paintOffer(y, vh);
-      toss(y, vh);
+      // Sticky panels move with native scroll. Keep their contents in step on fast flicks
+      // and short reversals; retain the spring for the stagger once the panel pins.
+      paintOffer(y, vh, real);
+      const lead = clamp((real - y) / vh, -1, 1);
+      const pileY = y + vh * (lead - .12 * Math.tanh(lead / .12));
+      toss(pileY, vh);
       cross(y, real);
       paintFrost();
     };
