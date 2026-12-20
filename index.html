@@ -8,45 +8,26 @@
 <style>
 *{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#101d1d;color:#fffdf5;font:18px/1.5 Arial,sans-serif;--gold:#f5d48a;--ease:cubic-bezier(.2,.75,.25,1)}
 a{color:inherit;text-underline-offset:5px}a:hover{color:var(--gold)}:focus-visible{outline:3px solid currentColor;outline-offset:5px}nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:clamp(14px,3vw,46px);padding:17px 6%;background:#0c1b20e8;font-size:15px;backdrop-filter:blur(14px)}nav a{text-decoration:none}nav a:first-child{margin-right:auto;font-weight:bold;font-size:19px;letter-spacing:-.04em}
-#story{position:relative;isolation:isolate}.scene{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;z-index:-1;overflow:hidden;background:#152531}.scene picture,.scene img,.scene:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scene:after{content:'';background:linear-gradient(90deg,#091822ed,#0b1b2699 58%,#09182244),linear-gradient(0deg,#09182288,transparent)}.summer{opacity:0}
-.frame{min-height:100vh;min-height:100svh;padding:100px 6% 62px;display:flex;align-items:center}.copy{width:50%;max-width:740px}.label,small{font:500 13px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.095em;color:var(--gold)}h1,h2,h3,p{margin:0}h1,h2{font-size:clamp(44px,5.15vw,94px);line-height:1.01;letter-spacing:-.065em;margin:22px 0;text-wrap:balance}h2{font-size:clamp(40px,4.25vw,76px)}h3{letter-spacing:-.035em;font-size:25px;line-height:1.17}p{max-width:55ch}.copy p{max-width:39ch;font-size:clamp(18px,1.45vw,25px)}.go{display:inline-block;margin-top:28px;color:var(--gold);font-weight:bold;font-size:16px}.instrument{position:absolute;z-index:1;right:3%;top:50%;width:44%;transform:translateY(-50%);filter:drop-shadow(0 8px 18px #0019)}svg text{font:500 18px ui-monospace,monospace;letter-spacing:1px;fill:white;text-anchor:middle}#root path{fill:none;stroke:#b9f0d1;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1}#root path+path{stroke-width:1.2}.later{opacity:0}
-.wrap{padding:clamp(62px,8vw,140px) 6%}.wrap h2{max-width:18ch}.paper{background:#f5f2e9;color:#142924}.paper .label,.paper a:hover{color:#395e53}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}.paper article{border-top:1px solid #a2aca5;padding:26px 16px 4px 0}.grid p,details p{margin-top:12px;font-size:17px}.forest{background:linear-gradient(#091e1be0,#0c211dba),url(img/forest-closeup.webp) center/cover}.forest p{font-size:clamp(19px,2vw,29px);line-height:1.4}.forest a{display:inline-block;margin-top:28px}.price{display:grid;grid-template-columns:1fr 1.5fr auto;align-items:baseline;gap:20px;padding:24px 0;border-top:1px solid #ffffff42}.price b{color:var(--gold);white-space:nowrap}.terms{font-size:16px;color:#c9d7d2;margin-top:12px;max-width:74ch}.button{background:#17382e;padding:16px 22px;color:white;display:inline-block;margin:24px 0 16px;text-decoration:none;font-weight:bold}.paper .button:hover{background:#285541;color:white}footer{padding:24px 6%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:15px}
-@media(max-width:850px){.grid{grid-template-columns:1fr}.frame{align-items:flex-start;padding:90px 6% 44svh}.copy{width:100%}.instrument{top:auto;bottom:2svh;right:50%;transform:translateX(50%);width:min(96vw,55svh)}.scene:after{background:linear-gradient(#081a25e8,#0b1c28b8 48%,#06172178)}h1,h2{font-size:clamp(36px,9.4vw,58px);margin:14px 0}.go{margin-top:16px}.price{grid-template-columns:1fr auto;gap:10px}.price p{grid-area:2/1/3/3;font-size:16px}.price h3{font-size:21px}nav{font-size:14px}nav a:first-child{font-size:16px}.label{font-size:12px}.forest{background-image:linear-gradient(#091e1be0,#0c211dba),url(img/m-forest-closeup-960.webp)}}
-@media(max-height:720px) and (max-width:850px){.instrument{width:min(82vw,34svh)}.frame{padding:76px 6% 33svh}.copy p{font-size:16px}h1,h2{font-size:34px}}
-@media(prefers-reduced-motion:reduce),(max-height:520px){.scene{position:absolute;inset:0;height:100%;margin:0}.instrument{display:none}.frame{min-height:0;padding:100px 6% 36px}.copy{width:100%}#story{padding-bottom:65px}}
-</style><noscript><style>.instrument{display:none}.frame{padding-bottom:70px;min-height:0}</style></noscript></head>
-<body id="top"><nav><a href="#top">Amrit Chana</a><a href="#services">Work</a><a href="#prices">Pricing</a><a href="#contact">Contact</a></nav>
-<main><div id="story">
-<div class="scene" aria-hidden="true">
-<picture><source media="(max-width:850px)" srcset="img/m-frozen-valley-dawn-960.webp"><img src="img/frozen-valley-dawn.webp" alt="" fetchpriority="high"></picture>
-<picture class="summer"><source media="(max-width:850px)" srcset="img/m-eden-valley-960.webp"><img src="img/eden-valley.webp" alt=""></picture>
-<svg class="instrument" viewBox="0 0 560 430">
-<defs>
-<radialGradient id="ink"><stop stop-color="#2a4653"/><stop offset="1" stop-color="#10252f"/></radialGradient>
-<g id="gear" stroke="#c6d8de" fill="none"><circle r="66" fill="url(#ink)"/><circle r="60" stroke-dasharray="2 5.854" stroke-width="7"/><circle r="52"/><circle r="42" stroke-opacity=".4"/><path d="M0 -77v16M0 61v16M-77 0h16M61 0h16"/></g>
-<g id="walker" stroke="#ffdf96" stroke-width="5" stroke-linecap="round" fill="none"><circle cy="-14" r="5" fill="#ffdf96" stroke="none"/><path d="M0 -4v14l-7 12M0 10l8 12M-7 6l7 -10 10 8"/></g>
-</defs>
-<path d="M98 92Q279 10 456 94L280 328Z" stroke="#fff" opacity=".35" fill="none" stroke-dasharray="2 6"/>
-<g id="root"><path pathLength="1" d="M98 92C205 88 167 200 280 200S345 91 456 94M280 200V328"/><path pathLength="1" d="M98 92C185 92 224 183 280 200Q320 217 370 151T456 94M178 147Q256 185 280 328M374 147Q293 218 280 328"/></g>
-<g transform="translate(98 92)"><use href="#gear"/><path d="M-24 -16h48v32h-48zM-24 -16L0 3l24 -19" fill="none" stroke="#fff" stroke-width="3"/><text y="102">Inbox</text></g>
-<g transform="translate(456 94)"><use href="#gear"/><path d="M-17 -24h34v48h-34zM-10 -10h20M-10 0h20M-10 10h14" stroke="white" fill="none" stroke-width="3"/><text y="102">Orders</text></g>
-<g transform="translate(280 328)"><use href="#gear"/><path d="M-22 -17h44v37h-44zM-22 -6h44M-10 -23v12M10 -23v12" fill="none" stroke="white" stroke-width="3"/><text y="97">Calendar</text></g>
-<g id="carry" transform="translate(234 130)"><use href="#walker"/><rect x="-61" y="-61" width="122" height="34" rx="4" fill="#ffe3a1"/><text y="-38" style="fill:#142924">Friday</text></g>
-<g class="later"><circle cx="280" cy="200" r="10" fill="#c5f9d6"/><rect x="157" y="20" width="246" height="48" rx="5" fill="#ffe3a1"/><text x="280" y="50" style="fill:#142924">Approve rush fee?</text><use href="#walker" x="280" y="105"/></g>
-</svg></div>
-<section class="frame"><div class="copy"><div class="label">AI engineer · Chicago</div>
-<h1>You hired people to think. Why are they copying data between screens?</h1>
-<p>I connect the software you already use so your team only has to enter information once.</p>
-<a class="go" href="#example">Follow one email ↓</a></div></section>
-<section class="frame" style="scroll-margin-top:-72px" id="example"><div class="copy"><div class="label">An example · 4:52 PM</div><h2>“Can we move delivery to Friday?”</h2>
-<p>One email. Someone has to find the order, change the date, check the calendar and write back. If they miss a step, the driver still shows up Thursday.</p></div></section>
-<section class="frame"><div class="copy"><div class="label">The same email · connected</div><h2>Friday works. There’s a rush fee.</h2>
-<p>AI reads the request. The system checks availability and flags the fee. Your team decides whether to waive it. Once they confirm, the order and calendar update together and a reply is ready to send.</p>
-<a class="go" href="#contact">Ask about two tools you use ↗</a></div></section></div>
-<section class="wrap paper" id="services"><div class="label">Where I can help</div><h2>I build the connective tissue between your systems.</h2>
-<div class="grid"><article><h3>From inquiry to appointment</h3><p>Match an incoming request to a customer record, find an open slot and draft a reply. If two people share a name, ask before picking one.</p></article>
-<article><h3>From attachment to file</h3><p>Read a form, name it and file it with the right case. Send incomplete forms to a person with the missing fields highlighted.</p></article>
-<article><h3>From payment to receipt</h3><p>Match a payment to an invoice and stop the reminders. Flag partial payments for review.</p></article></div></section>
+
+.hero{padding:clamp(108px,10vw,150px) 6% clamp(46px,5vw,88px);background:linear-gradient(90deg,#081b20f7,#11242ac9 48%,#16200e15),url(img/eden-valley.webp) center 55%/cover}
+h1,h2,h3,p{margin:0}.label{font:600 13px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--gold)}
+h1,h2{letter-spacing:-.055em;line-height:1.04;text-wrap:balance}h1{font-size:clamp(40px,5vw,82px);max-width:17ch;margin:18px 0}h2{font-size:clamp(32px,3.5vw,60px);margin:14px 0 24px}h3{font-size:23px;line-height:1.2;letter-spacing:-.035em}p{max-width:55ch}.hero p{max-width:44ch;font-size:clamp(18px,1.5vw,24px)}
+.actions{display:flex;align-items:center;gap:14px 25px;flex-wrap:wrap;margin:24px 0 15px;font-size:16px;font-weight:bold}.actions a:first-child{background:var(--gold);color:#12241e;text-decoration:none;padding:13px 18px;border-radius:5px}.actions a:first-child:hover{background:#fff}.hero small{font-size:15px}.hero small a{display:inline-block}.paper article a{display:inline-block;margin-top:14px;font-size:16px;font-weight:bold}
+.wrap{padding:clamp(38px,4vw,75px) 6%}.wrap h2{max-width:25ch}.paper{background:#f5f2e9;color:#142924}.paper .label,.paper a:hover{color:#395e53}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}.paper article{border-top:1px solid #a2aca5;padding:26px 16px 4px 0}.grid p,details p{margin-top:12px;font-size:17px}.forest{background:linear-gradient(#091e1be0,#0c211dba),url(img/forest-closeup.webp) center/cover}.forest p{font-size:clamp(19px,2vw,29px);line-height:1.4}.forest a{display:inline-block;margin-top:28px}.price{display:grid;grid-template-columns:1fr 1.5fr auto;align-items:baseline;gap:20px;padding:24px 0;border-top:1px solid #ffffff42}.price b{color:var(--gold);white-space:nowrap}.terms{font-size:16px;color:#c9d7d2;margin-top:12px;max-width:74ch}.button{background:#17382e;padding:16px 22px;color:white;display:inline-block;margin:24px 0 16px;text-decoration:none;font-weight:bold}.paper .button:hover{background:#285541;color:white}footer{padding:24px 6%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:15px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.hero{background-image:linear-gradient(90deg,#071c21eb,#071c21a8),url(img/m-eden-valley-960.webp);padding-top:94px}.actions{margin:20px 0 12px;gap:16px;font-size:15px}.actions a:first-child{padding:12px}.hero small{font-size:14px}.price{grid-template-columns:1fr auto;gap:10px}.price p{grid-area:2/1/3/3;font-size:16px}.price h3{font-size:21px}nav{font-size:14px}nav a:first-child{font-size:16px}.label{font-size:12px}.forest{background-image:linear-gradient(#091e1be0,#0c211dba),url(img/m-forest-closeup-960.webp)}}
+@media(max-width:370px){nav{gap:10px;font-size:13px;padding-inline:4%}.hero{padding-top:78px}h1{font-size:34px}.actions{gap:12px;font-size:14px}.price h3{font-size:18px}.price b{font-size:16px}}
+nav a{display:flex;align-items:center;min-height:44px}nav{padding-block:9px}
+</style></head>
+<body id="top"><nav><a href="#top">Amrit Chana</a><a href="#services">Services</a><a href="work/">Work</a><a href="#prices">Pricing</a><a href="#contact">Contact</a></nav>
+<main><header class="hero"><div class="label">AI &amp; automation · Chicago</div>
+<h1>Stop copying data between tools.</h1>
+<p>I connect the software your team already uses. When a customer changes a delivery date by email, your order system and calendar can update together.</p>
+<div class="actions"><a href="mailto:amrit@amritchana.com?subject=Connecting%20my%20tools&amp;body=We%20use%20___%20and%20___.%0AWe%20copy%20___%20between%20them.">Email me for a free note ↗</a><a href="#prices">See pricing ↓</a></div>
+<small>I’ll tell you where I’d start within two business days. No call required.</small></header>
+<section class="wrap paper" id="services"><div class="label">Services</div><h2>What do you want to automate?</h2>
+<div class="grid"><article><h3>Scheduling and orders</h3><p>AI reads a change request and checks availability. Your team approves exceptions like a rush fee before the date changes.</p><a href="mailto:amrit@amritchana.com?subject=Scheduling%20and%20orders">Ask about scheduling ↗</a></article>
+<article><h3>Forms and paperwork</h3><p>Extract details from a form and file it with the right record. Incomplete forms go to a person with missing fields highlighted.</p><a href="mailto:amrit@amritchana.com?subject=Forms%20and%20paperwork">Ask about paperwork ↗</a></article>
+<article><h3>Invoices and reminders</h3><p>Match a payment to an invoice and stop the reminders. Flag partial payments for review.</p><a href="mailto:amrit@amritchana.com?subject=Invoices%20and%20reminders">Ask about invoicing ↗</a></article></div></section>
 <section class="wrap forest"><div class="label">My work · SC Johnson</div><h2>About 100 hours a week back.</h2><p>That’s the time one set of workflows I automated at SC Johnson saved across the team. I also worked on AI for HR at Kraft Heinz.</p>
 <a href="work/">See my work and background ↗</a></section>
 <section class="wrap" id="prices"><div class="label">Pricing</div><h2>Start with one task.</h2>
@@ -58,29 +39,5 @@ a{color:inherit;text-underline-offset:5px}a:hover{color:var(--gold)}:focus-visib
 <section class="wrap paper" id="contact"><div class="label">Free note · No call required</div><h2>Which two tools should talk to each other?</h2><p>Something as simple as “We copy dates from Outlook into a spreadsheet” is enough. No files or customer details needed.</p>
 <a class="button" id="email-cta" href="mailto:amrit@amritchana.com?subject=Connecting%20two%20tools&amp;body=We%20use%20___%20and%20___.%0AWe%20copy%20___%20between%20them.">Email me the two tools ↗</a><p>I’ll reply within two business days.</p></section>
 </main><footer><a href="#top">Amrit Chana ↑</a><a href="mailto:amrit@amritchana.com">amrit@amritchana.com</a></footer>
-<script>
-const frames=[...document.querySelectorAll('.frame')], scene=document.querySelector('.scene');
-const clamp=x=>Math.max(0,Math.min(1,x));
-function draw(){
- const y=scrollY, mid=frames[1].offsetTop, end=frames[2].offsetTop;
- const t=clamp(y/mid), u=clamp((y-mid)/(end-mid));
- const phase=t*2, x=phase<1?234+91*phase:325-35*(phase-1), h=phase<1?130-30*Math.sin(phase*Math.PI):130+(phase-1)*108;
- const phone=matchMedia('(max-width:850px) and (min-height:521px) and (prefers-reduced-motion:no-preference)').matches;
- frames.forEach((frame,i)=>{
-  const c=frame.firstElementChild, delta=y-frame.offsetTop;
-  const active=phone&&y<end, distance=Math.abs(delta)/(i===0?mid:end-mid);
-  c.style.transform=active?`translateY(${delta}px)`:'none';
-  c.style.opacity=active?1-.25*clamp((distance-.42)*12):1;
-  c.style.visibility=active&&i!==Math.round(t+u)?'hidden':'visible';
- });
- const courier=document.querySelector('#carry');courier.setAttribute('transform',`translate(${x} ${h})`);courier.style.opacity=1-clamp(u*3);
- document.querySelectorAll('#root path').forEach(p=>p.style.strokeDashoffset=1-clamp(u*1.6));
- document.querySelector('.later').style.opacity=clamp((u-.58)*3);
- document.querySelector('.summer').style.opacity=u;
- scene.querySelectorAll('img').forEach(i=>i.style.transform=`scale(${1+.08*(t+u)})`);
-}
-let pending=false;function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{draw();pending=false})}}
-addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('load',schedule);draw();
-</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0be6210617e24a5f9ace4eb351dc586d"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
